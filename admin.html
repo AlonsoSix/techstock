@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStock — Administrador</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand" id="brandLinkAdmin"><span class="dot"></span>
+        <div>TechStock<small>Página 3 · Admin</small></div>
+      </a>
+      <div class="side-link active">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        CRUD de productos
+      </div>
+      <a href="index.html" class="side-link" id="verCatalogoLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Ver catálogo
+      </a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-top-row">
+        <div class="page-head">
+          <div class="eyebrow">Panel de administrador</div>
+          <h1 class="title">Gestión de productos</h1>
+          <p class="subtitle">Registrar, modificar, buscar y eliminar productos del catálogo. Código y nombre deben ser únicos, respetando mayúsculas y minúsculas.</p>
+        </div>
+        <button class="btn btn-danger" id="logoutBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar sesión
+        </button>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="n" id="statTotalProductos">0</div><div class="l">Productos registrados</div></div>
+        <div class="stat-card"><div class="n" id="statValorInventario">S/ 0.00</div><div class="l">Valor total del inventario</div></div>
+      </div>
+
+      <div class="panel">
+        <h3 id="tituloFormulario">Registrar producto</h3>
+        <form id="formProducto" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="inpCodigo">Código</label>
+              <input type="text" id="inpCodigo" placeholder="Ej. COD-013">
+              <span class="error-msg" id="errCodigo"></span>
+            </div>
+            <div class="field">
+              <label for="inpNombre">Nombre del producto</label>
+              <input type="text" id="inpNombre" placeholder="Ej. Cargador Rápido 20W">
+              <span class="error-msg" id="errNombre"></span>
+            </div>
+            <div class="field">
+              <label for="inpMarca">Marca</label>
+              <input type="text" id="inpMarca" placeholder="Ej. Miray">
+              <span class="error-msg" id="errMarca"></span>
+            </div>
+            <div class="field">
+              <label for="inpPrecio">Precio (S/)</label>
+              <input type="number" id="inpPrecio" step="0.10" min="0" placeholder="Ej. 39.90">
+              <span class="error-msg" id="errPrecio"></span>
+            </div>
+            <div class="field">
+              <label for="inpCategoria">Categoría</label>
+              <select id="inpCategoria">
+                <option value="">Selecciona una categoría</option>
+                <option value="perifericos">Periféricos</option>
+                <option value="audio">Audio y Video</option>
+                <option value="almacenamiento">Almacenamiento</option>
+                <option value="monitores">Monitores y Accesorios</option>
+              </select>
+              <span class="error-msg" id="errCategoria"></span>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="inpImagen">Imagen del producto</label>
+              <div class="img-upload-row">
+                <input type="file" id="inpImagen" accept="image/*">
+                <div class="img-preview-box">
+                  <img id="previewImagen" alt="Vista previa">
+                  <span id="previewImagenPlaceholder" class="hint" style="margin:0;">Sin imagen elegida (se generará una automática)</span>
+                </div>
+              </div>
+              <span class="error-msg" id="errImagen"></span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btnGuardarProducto">Registrar producto</button>
+            <button type="button" class="btn btn-ghost" id="btnLimpiarCampos">Limpiar campos</button>
+            <button type="button" class="btn btn-ghost section-hidden" id="btnCancelarEdicion">Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Cupones de descuento</h3>
+        <p class="subtitle" style="margin:-0.4rem 0 1rem;">Registra el código, el porcentaje (el que quieras, del 1% al 100%) y la compra mínima que exige el cupón. Los clientes lo aplican manualmente en el carrito, y si lo eliminas aquí, se retira de sus carritos en tiempo real.</p>
+        <form id="formCupon" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="inpCuponCodigo">Código del cupón</label>
+              <input type="text" id="inpCuponCodigo" placeholder="Ej. CUPON04" style="text-transform:uppercase;">
+              <span class="error-msg" id="errCuponCodigo"></span>
+            </div>
+            <div class="field">
+              <label for="inpCuponPorcentaje">Porcentaje de descuento (%)</label>
+              <input type="number" id="inpCuponPorcentaje" min="1" max="100" step="1" placeholder="Ej. 40">
+              <span class="error-msg" id="errCuponPorcentaje"></span>
+            </div>
+            <div class="field">
+              <label for="inpCuponMonto">Compra mínima para usarlo (S/)</label>
+              <input type="number" id="inpCuponMonto" min="0" step="10" placeholder="Ej. 100">
+              <span class="error-msg" id="errCuponMonto"></span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btnGuardarCupon">Registrar cupón</button>
+          </div>
+        </form>
+        <div style="overflow-x:auto; margin-top:1.2rem;">
+          <table class="data-table">
+            <thead>
+              <tr><th>Código</th><th>Descuento</th><th>Compra mínima</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tablaCuponesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <div class="panel">
+        <div class="toolbar" style="margin-bottom:1rem;">
+          <h3 style="margin:0;">Productos (Búsqueda dinámica)</h3>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="buscadorAdmin" placeholder="Buscar producto...">
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr><th>Imagen</th><th>Código</th><th>Nombre</th><th>Marca</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tablaAdminBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-logo-wrap">
+        <a href="https://www.utp.edu.pe/" target="_blank" rel="noopener">
+          <img src="img/unilogo.webp" alt="Logo UTP" class="foot-uni-logo" onerror="this.style.display='none'">
+        </a>
+      </div>
+
+      <span class="foot-badge">Práctica Calificada 03 · JavaScript Avanzado</span>
+
+      <div class="foot-section-title">Datos del Programador</div>
+      <div class="foot-dev-cards">
+        <div class="foot-dev-card">
+          <div class="fdc-label">👤 Nombre y Apellidos</div>
+          <div class="fdc-value">Gerardo Alonso Meza Pajuelo</div>
+        </div>
+        <div class="foot-dev-card">
+          <div class="fdc-label">🎓 Docente</div>
+          <div class="fdc-value">Mgtr. Ing. Manuel Alejandro Ortiz Piñella</div>
+        </div>
+        <div class="foot-dev-card">
+          <div class="fdc-label">🖥️ Carrera</div>
+          <div class="fdc-value">Ing. de Sistemas e Informática</div>
+        </div>
+        <div class="foot-dev-card">
+          <div class="fdc-label">📚 Curso</div>
+          <div class="fdc-value">JavaScript Avanzado</div>
+        </div>
+        <div class="foot-dev-card">
+          <div class="fdc-label">📅 Ciclo</div>
+          <div class="fdc-value">7mo Ciclo</div>
+        </div>
+        <div class="foot-dev-card">
+          <div class="fdc-label">🗓️ Fecha</div>
+          <div class="fdc-value">20 / 05 / 2026</div>
+        </div>
+      </div>
+
+      <div class="foot-nav">
+        <a href="index.html" class="btn btn-ghost btn-sm" id="inicioFooterLink">Inicio</a>
+      </div>
+
+      <p class="foot-copy">Derechos reservados TechStock © 2026</p>
+    </div>
+  </footer>
+
+  <!-- Transición al cerrar sesión -->
+  <div class="logout-overlay" id="logoutOverlay">
+    <div class="logout-box">
+      <span class="spinner"></span>
+      Cerrando sesión...
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
